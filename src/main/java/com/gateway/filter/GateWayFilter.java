@@ -33,7 +33,7 @@ public class GateWayFilter implements Filter {
 		HttpServletResponse res = (HttpServletResponse) response;
 		  String uri= req.getRequestURI();
 		  
-		  if(uri.contains("/error")) {
+		  if(uri.equals("/error")) {
 			  chain.doFilter(request, response);
 			  return;
 		  }
@@ -55,7 +55,7 @@ public class GateWayFilter implements Filter {
 			  
 			  res.setStatus(429);
 			  res.getWriter().write("Too many requests");
-			  logger.warn("userId= {" +userId+"} exceeded rate limit");
+			  logger.warn("userId={} exceeded rate limit", userId);
 			  return;
 		  }
 		  
